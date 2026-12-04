@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A fast, feel-good game of ping pong. Rally against the CPU and be first to seven."
+    />
+    <meta name="theme-color" content="#101817" />
+    <title>Rally — Ping Pong</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Rally home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+          <span>rally<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-note"><span class="live-dot"></span> THE DIGITAL CLUB</div>
+        <div class="topbar-edition">NO. 001 <span>·</span> EST. TODAY</div>
+      </header>
+
+      <section class="game-section" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow"><span>01</span> &nbsp; QUICK MATCH</p>
+          <h1 id="page-title">One more <span>rally.</span></h1>
+          <p class="intro-copy">A little friendly competition. First to seven takes it.</p>
+        </div>
+
+        <section class="game-card" aria-label="Ping pong match">
+          <header class="scoreboard">
+            <div class="player-card player-card-you">
+              <span class="player-indicator" aria-hidden="true"></span>
+              <div>
+                <span class="player-name">YOU</span>
+                <span class="player-caption">PLAYER 01</span>
+              </div>
+              <span class="score" id="player-score" aria-label="Your score">00</span>
+            </div>
+            <div class="match-status">
+              <span class="status-label">MATCH</span>
+              <span class="status-value" id="game-status" aria-live="polite">FIRST TO 7</span>
+            </div>
+            <div class="player-card player-card-cpu">
+              <span class="score" id="cpu-score" aria-label="CPU score">00</span>
+              <div>
+                <span class="player-name">CPU</span>
+                <span class="player-caption">OPPONENT</span>
+              </div>
+              <span class="player-indicator cpu-indicator" aria-hidden="true"></span>
+            </div>
+          </header>
+
+          <div class="court-wrap">
+            <canvas
+              id="game-canvas"
+              width="960"
+              height="540"
+              aria-label="Ping pong court. Move your paddle with the up and down arrow keys or W and S."
+              role="img"
+            ></canvas>
+
+            <!-- The overlay doubles as the accessible start, pause, and rematch prompt. -->
+            <div class="game-overlay" id="game-overlay" aria-live="polite">
+              <div class="overlay-card">
+                <span class="overlay-kicker">COURT IS YOURS</span>
+                <h2 id="overlay-title">Ready to rally?</h2>
+                <p id="overlay-message">First player to 7 points wins the match.</p>
+                <button class="button button-primary overlay-button" id="overlay-button" type="button">
+                  Let's play <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="game-footer">
+            <div class="controls-hint">
+              <span class="keyboard-icon" aria-hidden="true">↑<br />↓</span>
+              <span><strong>MOVE</strong> &nbsp; ARROWS <span class="hint-divider">/</span> W S</span>
+              <span class="hint-divider hint-spacer">·</span>
+              <span class="mouse-icon" aria-hidden="true">↕</span>
+              <span>MOUSE <span class="hint-divider">/</span> TOUCH</span>
+            </div>
+            <div class="action-buttons">
+              <button class="button button-quiet" id="pause-button" type="button" disabled>
+                Pause
+              </button>
+              <button class="button button-outline" id="start-button" type="button">
+                New match <span aria-hidden="true">↻</span>
+              </button>
+            </div>
+          </footer>
+        </section>
+
+        <div class="under-card">
+          <span><span class="sparkle" aria-hidden="true">✳</span> MADE FOR THE LOVE OF THE GAME</span>
+          <button class="text-button" id="reset-button" type="button">RESET SCORE</button>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>TAKE YOUR TIME. PICK YOUR SPOT.</span>
+        <span>GOOD GAMES, GOOD PEOPLE <span class="footer-heart">♥</span></span>
+      </footer>
+    </main>
+    <script src="script.js" defer></script>
+  </body>
+</html>
